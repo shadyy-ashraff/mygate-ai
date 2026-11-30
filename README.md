@@ -99,12 +99,15 @@ Trained on **1,746,923** flows, tested on **748,682** flows it never saw.
 > Java CICFlowMeter that produced the dataset and the Python `cicflowmeter` used live (packet length,
 > header length and SYN/RST counts are computed differently). Full analysis and fix plan:
 > **[KNOWN_ISSUES.md](KNOWN_ISSUES.md)**.
+>
+> **Update (Nov 30, 2026):** fixed in MyGate's flow extractor without retraining — a live `nmap -sS` scan is now
+> detected as `portscan` at 98 %. The full story is in **[docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md)**.
 
 ## 🗺️ Roadmap
 
 - [x] **v1.0** — Random Forest on CIC-IDS2017, packaged as a wheel with a frozen contract
 - [x] Real-time flow extractor (seconds instead of a 240 s timeout) + alert de-duplication
-- [ ] Java-compatible feature layer so live flows match the training data
+- [x] Java-compatible feature layer so live flows match the training data (live portscan detected at 98 %)
 - [ ] Live evaluation from a Kali attacker VM: portscan · brute force · DoS
 - [ ] **v1.1** — retrain with lab traffic only if live evaluation still shows gaps
 
